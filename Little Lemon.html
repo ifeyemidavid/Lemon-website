@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Lemon – Restaurant</title>
+<meta name="description" content="Little Lemon restaurant: menu, services, journal and contact.">
+<meta property="og:title" content="Little Lemon"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fbf6e6;--surf:#fff;--ink:#2b2a22;--mute:#6b6a5c;--lem:#f2cf3a;--lemink:#2b2a22;--grn:#3f6b3a;--grn2:#e6efdc;--line:#e8e0c4;--ph1:#f6e27a;--ph2:#cfe0b4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b15;--surf:#26251c;--ink:#f3efdc;--mute:#b3b09c;--grn:#9cc78f;--grn2:#2c3a28;--line:#3a3828;--ph1:#6b5c14;--ph2:#2f4a2b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1b15;--surf:#26251c;--ink:#f3efdc;--mute:#b3b09c;--grn:#9cc78f;--grn2:#2c3a28;--line:#3a3828;--ph1:#6b5c14;--ph2:#2f4a2b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.8rem)}h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}h3{font-size:1.2rem}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}section{padding:56px 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 1.4rem Fraunces,serif;text-decoration:none}.logo span{color:var(--grn)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem}nav a.on{color:var(--grn);text-decoration:underline;text-underline-offset:6px}
+#burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.btn{display:inline-block;background:var(--lem);color:var(--lemink)!important;border:0;border-radius:999px;padding:12px 24px;font:600 .95rem Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;border:2px solid var(--grn);color:var(--grn)!important}.btn:disabled{opacity:.6;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.ph{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(135deg,var(--ph1),var(--ph2));display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--ink);font-size:.8rem;opacity:.95}
+.ph.tall{aspect-ratio:5/4}.eyebrow{color:var(--grn);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card p{margin:0;color:var(--mute);font-size:.92rem}.card .ph{aspect-ratio:3/2;border-radius:12px;margin-bottom:6px}
+.tag{font-size:.75rem;background:var(--grn2);color:var(--grn);padding:2px 10px;border-radius:99px;align-self:flex-start;font-weight:600}
+.band{background:var(--grn2)}.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.ph-note{font-size:.8rem;color:var(--mute);font-style:italic}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filters button{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:8px 18px;cursor:pointer;font:500 .9rem Inter}
+.filters button[aria-pressed=true]{background:var(--grn);color:#fff;border-color:var(--grn)}
+form{display:grid;gap:16px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:24px}
+label{font-weight:500;font-size:.9rem;display:grid;gap:6px}input,select,textarea{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.err{color:#b3261e;font-size:.82rem;min-height:1em}@media(prefers-color-scheme:dark){.err{color:#ff9c94}}
+.msg{padding:12px 14px;border-radius:10px;font-size:.92rem}.ok{background:var(--grn2);color:var(--grn)}.bad{background:#fbe3e0;color:#8c1d18}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}.article{max-width:700px}
+footer{background:var(--surf);border-top:1px solid var(--line);padding:40px 0 24px;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}.fgrid ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+@media(max-width:800px){.hero,.two,.fgrid{grid-template-columns:1fr}#burger{display:block}
+nav ul{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);flex-direction:column;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line)}nav ul.open{display:flex}}
+</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="#home">Little <span>Lemon</span></a>
+<button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav aria-label="Main"><ul id="menu"></ul></nav></div></header>
+<main id="app" tabindex="-1"></main>
+<footer><div class="wrap"><div class="fgrid" id="foot"></div><p class="ph-note" style="margin-top:24px">© <span id="yr"></span> Little Lemon. [Placeholder: confirm legal name]</p></div></footer>
+<script>
+// ===== CONTENT: edit this block only. Empty strings = shows a placeholder. =====
+const SITE={
+ phone:"", email:"", address:"", hours:"",
+ social:[{name:"Instagram",url:""},{name:"Facebook",url:""}],
+ formEndpoint:"" // e.g. a Formspree/Getform URL. Must be set for real submission.
+};
+const CATS=["Category A","Category B"];
+const PRODUCTS=[
+ {n:"Product name 1",c:"Category A",d:"[Description to be supplied]",p:""},
+ {n:"Product name 2",c:"Category A",d:"[Description to be supplied]",p:""},
+ {n:"Product name 3",c:"Category B",d:"[Description to be supplied]",p:""},
+ {n:"Product name 4",c:"Category B",d:"[Description to be supplied]",p:""}];
+const SERVICES=[ // Only list services the restaurant confirms
+ {t:"Service 1 (e.g. dine-in)",d:"[Confirm whether offered, then describe]"},
+ {t:"Service 2 (e.g. catering)",d:"[Confirm whether offered, then describe]"},
+ {t:"Service 3 (e.g. takeaway)",d:"[Confirm whether offered, then describe]"}];
+const POSTS=[1,2,3].map(i=>({id:"post-"+i,t:"Article title "+i,date:"[Date]",ex:"[Short excerpt to be supplied]",body:["[Article content to be supplied. Add paragraphs as separate strings.]"]}));
+const NAV=[["home","Home"],["about","About"],["menu-page","Menu"],["services","Services"],["blog","Blog"],["contact","Contact"]];
+// ===== helpers =====
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const img=(l,c="")=>`<div class="ph ${c}" role="img" aria-label="Placeholder: ${esc(l)}">[Photo placeholder: ${esc(l)}]</div>`;
+const val=(v,l)=>v?esc(v):`<span class="ph-note">[${l} to be supplied]</span>`;
+const phoneL=()=>SITE.phone?`<a href="tel:${esc(SITE.phone.replace(/\s/g,""))}">${esc(SITE.phone)}</a>`:val("","Phone");
+const mailL=()=>SITE.email?`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`:val("","Email");
+const socials=()=>SITE.social.map(s=>s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${s.name}</a>`:`<span class="ph-note">${s.name} [link to be supplied]</span>`).join(" · ");
+const card=p=>`<article class="card">${img(p.n)}<span class="tag">${esc(p.c)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><p><strong>${p.p?esc(p.p):'<span class="ph-note">[Price if supplied]</span>'}</strong></p></article>`;
+const postCard=p=>`<article class="card">${img(p.t)}<p>${esc(p.date)}</p><h3>${esc(p.t)}</h3><p>${esc(p.ex)}</p><a href="#${p.id}">Read more →</a></article>`;
+const cta=`<section class="band"><div class="wrap" style="text-align:center"><h2>Let’s talk</h2><p>Questions, bookings or enquiries — we’d love to hear from you.</p><a class="btn" href="#contact">Contact us</a></div></section>`;
+// ===== pages =====
+const pages={
+home:()=>({t:"Little Lemon – Restaurant",h:`
+<section><div class="wrap hero"><div><p class="eyebrow">Welcome</p><h1>Little Lemon</h1><p>[Short supporting description of the restaurant to be supplied.]</p>
+<p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#menu-page">Explore Our Menu</a><a class="btn alt" href="#contact">Contact Us</a></p></div>${img("Hero food photograph","tall")}</div></section>
+<section class="band"><div class="wrap two"><div><h2>Our story</h2><p>[Brand introduction, food philosophy and customer experience to be supplied.]</p><a href="#about">About Little Lemon →</a></div>${img("Restaurant interior")}</div></section>
+<section><div class="wrap"><div class="sec-head"><h2>Featured menu</h2><a href="#menu-page">See full menu →</a></div><div class="grid">${PRODUCTS.slice(0,3).map(card).join("")}</div></div></section>
+<section class="band"><div class="wrap"><h2>Services</h2><div class="grid">${SERVICES.map(s=>`<article class="card"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><a href="#services">Learn more →</a></article>`).join("")}</div></div></section>
+<section><div class="wrap"><h2>Why choose us</h2><p class="ph-note">[Add only verified strengths — e.g. quality, freshness, service — once confirmed by the restaurant.]</p></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>From the journal</h2><a href="#blog">All articles →</a></div><div class="grid">${POSTS.map(postCard).join("")}</div></div></section>${cta}`}),
+about:()=>({t:"About – Little Lemon",h:`<section><div class="wrap two"><div><p class="eyebrow">About</p><h1>The Little Lemon story</h1><p>[History, mission, values and food philosophy to be supplied by the restaurant. Nothing has been invented here.]</p></div>${img("Restaurant photography")}</div></section>${cta}`}),
+"menu-page":()=>({t:"Menu – Little Lemon",h:`<section><div class="wrap"><p class="eyebrow">Menu</p><h1>Our food</h1><div class="filters" id="flt" role="group" aria-label="Filter by category"></div><div class="grid" id="pg"></div></div></section>${cta}`,after(){
+ let cur="All";const f=$("#flt"),g=$("#pg");const draw=()=>{f.innerHTML=["All",...CATS].map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");g.innerHTML=PRODUCTS.filter(p=>cur==="All"||p.c===cur).map(card).join("")};
+ f.onclick=e=>{if(e.target.dataset.c){cur=e.target.dataset.c;draw()}};draw()}}),
+services:()=>({t:"Services – Little Lemon",h:`<section><div class="wrap"><p class="eyebrow">Services</p><h1>How we serve you</h1><div class="grid">${SERVICES.map(s=>`<article class="card">${img(s.t)}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><a class="btn alt" href="#contact">Enquire</a></article>`).join("")}</div></div></section>${cta}`}),
+blog:()=>({t:"Blog – Little Lemon",h:`<section><div class="wrap"><p class="eyebrow">Journal</p><h1>Updates & stories</h1><h2>Featured</h2><div class="card" style="margin-bottom:28px">${postCard(POSTS[0])}</div><div class="grid">${POSTS.slice(1).map(postCard).join("")}</div></div></section>`}),
+contact:()=>({t:"Contact – Little Lemon",h:`<section><div class="wrap two"><div><p class="eyebrow">Contact</p><h1>Get in touch</h1>
+<p><strong>Phone:</strong> ${phoneL()}<br><strong>Email:</strong> ${mailL()}<br><strong>Address:</strong> ${val(SITE.address,"Address")}<br><strong>Hours:</strong> ${val(SITE.hours,"Opening hours")}</p><p>${socials()}</p></div>
+<form id="cf" novalidate><label>Full name *<input name="name" autocomplete="name" required><span class="err" data-e="name"></span></label>
+<label>Email address *<input name="email" type="email" autocomplete="email" required><span class="err" data-e="email"></span></label>
+<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+<label>Enquiry type *<select name="subject" required><option value="">Select…</option><option>General enquiry</option><option>Menu question</option><option>Service enquiry</option><option>Other</option></select><span class="err" data-e="subject"></span></label>
+<label>Message *<textarea name="message" rows="5" required></textarea><span class="err" data-e="message"></span></label>
+<button class="btn" id="sb" type="submit">Send enquiry</button><div id="st" role="status" aria-live="polite"></div></form></div></section>`,after(){
+ const f=$("#cf"),b=$("#sb"),st=$("#st");let busy=false;
+ f.onsubmit=async e=>{e.preventDefault();if(busy)return;const d=Object.fromEntries(new FormData(f));let ok=true;
+  const E=(k,m)=>{f.querySelector(`[data-e=${k}]`).textContent=m;if(m)ok=false};
+  E("name",d.name.trim()?"":"Please enter your name.");E("email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)?"":"Please enter a valid email address.");
+  E("subject",d.subject?"":"Please choose an enquiry type.");E("message",d.message.trim().length>=10?"":"Please enter a message (at least 10 characters).");
+  if(!ok)return;busy=true;b.disabled=true;b.textContent="Sending…";st.innerHTML="";
+  try{if(!SITE.formEndpoint)throw new Error("not-configured");
+   const r=await fetch(SITE.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+   if(!r.ok)throw new Error("http");st.innerHTML='<div class="msg ok">Thank you — your enquiry has been sent.</div>';f.reset()}
+  catch(x){st.innerHTML='<div class="msg bad">'+(x.message==="not-configured"?"This form isn’t connected to an email service yet, so nothing was sent. Please use the contact details instead.":"Something went wrong sending your enquiry. Please try again or contact us directly.")+"</div>"}
+  busy=false;b.disabled=false;b.textContent="Send enquiry"}}})};
+function post(id){const p=POSTS.find(x=>x.id===id);if(!p)return null;
+ return{t:p.t+" – Little Lemon",h:`<section><div class="wrap article"><a href="#blog">← Back to blog</a><h1 style="margin-top:16px">${esc(p.t)}</h1><p>${esc(p.date)}</p>${img(p.t,"tall")}<div style="margin-top:20px">${p.body.map(x=>`<p>${esc(x)}</p>`).join("")}</div></div></section>
+ <section class="band"><div class="wrap"><h2>Related articles</h2><div class="grid">${POSTS.filter(x=>x.id!==id).map(postCard).join("")}</div></div></section>`}}
+function render(){const k=(location.hash||"#home").slice(1);
+ const pg=(pages[k]&&pages[k]())||post(k)||pages.home();document.title=pg.t;app.innerHTML=pg.h;pg.after&&pg.after();
+ const act=k.startsWith("post-")?"blog":(pages[k]?k:"home");
+ $("#menu").innerHTML=NAV.map(([h,l])=>`<li><a href="#${h}" class="${h===act?"on":""}" ${h===act?'aria-current="page"':""}>${l}</a></li>`).join("")+'<li><a class="btn" href="#contact">Enquire</a></li>';
+ $("#menu").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");window.scrollTo(0,0)}
+$("#burger").onclick=()=>{const o=$("#menu").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+$("#foot").innerHTML=`<div><div class="logo">Little <span>Lemon</span></div><p>[Short brand description to be supplied]</p></div><div><h3>Explore</h3><ul>${NAV.map(([h,l])=>`<li><a href="#${h}">${l}</a></li>`).join("")}</ul></div><div><h3>Contact</h3><ul><li>${phoneL()}</li><li>${mailL()}</li><li>${socials()}</li></ul></div>`;
+$("#yr").textContent=new Date().getFullYear();
+addEventListener("hashchange",render);render();
+</script></body></html>
